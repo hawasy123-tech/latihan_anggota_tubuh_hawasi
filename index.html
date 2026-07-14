@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Anggota Tubuh Ceria - Petualangan Sehat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Quicksand untuk nuansa ramah anak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle, #f0fdf4 0%, #dcfce7 100%);
+            overflow-x: hidden;
+        }
+        .font-kids-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Efek pop-art kartun tebal */
+        .kids-card {
+            box-shadow: 0 12px 0px 0px rgba(15, 23, 42, 0.15);
+            border: 4px solid #0f172a;
+        }
+        .kids-btn {
+            box-shadow: 0 6px 0px 0px rgba(15, 23, 42, 0.25);
+            border: 3px solid #0f172a;
+            transition: all 0.1s ease;
+        }
+        .kids-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0px 0px rgba(15, 23, 42, 0.25);
+        }
+        /* Efek angka menyala lembut */
+        .number-glow {
+            text-shadow: 3px 3px 0px rgba(15, 23, 42, 0.1);
+        }
+        /* Animasi balon melayang */
+        @keyframes float-slow {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float-slow 5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float-slow 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 relative select-none">
+
+    <!-- Latar Belakang Dekoratif -->
+    <div class="absolute top-6 left-6 w-16 md:w-24 animate-float opacity-60 pointer-events-none">
+        <!-- Balon Udara SVG -->
+        <svg viewBox="0 0 100 120" class="w-full h-auto">
+            <path d="M50 15 C25 15 15 35 15 55 C15 75 35 85 50 85 C65 85 85 75 85 55 C85 35 75 15 50 15 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+            <path d="M35 84 L42 102 M65 84 L58 102" stroke="#0f172a" stroke-width="3"/>
+            <rect x="42" y="102" width="16" height="12" rx="2" fill="#b45309" stroke="#0f172a" stroke-width="3"/>
+        </svg>
+    </div>
+    <div class="absolute top-12 right-10 w-20 md:w-28 animate-float-delayed opacity-60 pointer-events-none">
+        <!-- Awan SVG -->
+        <svg viewBox="0 0 100 60" fill="white" stroke="#0f172a" stroke-width="3" class="w-full h-auto">
+            <path d="M 20 45 A 20 20 0 0 1 30 15 A 25 25 0 0 1 75 20 A 15 15 0 0 1 80 45 Z" />
+        </svg>
+    </div>
+
+    <!-- HEADER UTAMA -->
+    <header class="text-center my-2 z-10">
+        <h1 class="font-kids-title text-3xl md:text-5xl text-emerald-900 tracking-wider drop-shadow-sm">
+            <span class="text-rose-500">T</span><span class="text-amber-500">U</span><span class="text-emerald-500">B</span><span class="text-sky-500">U</span><span class="text-violet-500">H</span> 
+            <span class="text-emerald-600">SEHAT</span> 🌟
+        </h1>
+        <p class="text-slate-700 font-bold text-xs md:text-sm mt-1 bg-white/80 inline-block px-4 py-1 rounded-full border-2 border-emerald-900/10">
+            Ayo Kenali Bagian Tubuh Istimewamu!
+        </p>
+    </header>
+
+    <!-- AREA KANVAS UTAMA -->
+    <main class="flex-grow flex items-center justify-center max-w-2xl mx-auto w-full z-10 my-3">
+        
+        <!-- ================= HALAMAN AWAL (START SCREEN) ================= -->
+        <div id="start-screen" class="bg-white rounded-3xl p-6 md:p-8 w-full kids-card text-center relative overflow-hidden">
+            <!-- Dekorasi Anggota Tubuh Ceria -->
+            <div class="flex justify-center gap-4 mb-6 text-2xl font-black font-kids-title">
+                <span class="px-3 py-1 bg-rose-100 rounded-lg border-2 border-slate-900">👁️ Mata</span>
+                <span class="px-3 py-1 bg-amber-100 rounded-lg border-2 border-slate-900">👃 Hidung</span>
+                <span class="px-3 py-1 bg-sky-100 rounded-lg border-2 border-slate-900">👂 Telinga</span>
+            </div>
+
+            <h2 class="font-kids-title text-2xl md:text-3xl text-emerald-950 mb-4">Detektif Anggota Tubuh!</h2>
+            <p class="text-slate-600 mb-6 text-sm md:text-base leading-relaxed max-w-md mx-auto">
+                Halo Anak Hebat! Mari belajar mengenal nama anggota tubuh kita. Kamu harus menjawab <strong class="text-emerald-600">10 pertanyaan seru</strong> sebelum waktu habis!
+            </p>
+
+            <!-- Kotak Informasi Aturan -->
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-6 max-w-sm mx-auto text-left">
+                <p class="text-xs font-bold text-emerald-900 mb-1.5">🎮 Aturan Bermain:</p>
+                <ul class="text-xs text-slate-600 list-disc list-inside space-y-1">
+                    <li>Waktu Total: <strong class="text-rose-500">60 Detik</strong> untuk semua soal.</li>
+                    <li>Sistem Skor Otomatis (Skor Maksimal: 100).</li>
+                    <li>Pilihan ganda dengan 2 opsi jawaban super jelas.</li>
+                </ul>
+            </div>
+
+            <button id="btn-start" class="kids-btn bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-kids-title text-xl md:text-2xl px-12 py-4 rounded-2xl w-full md:w-auto transition-transform">
+                Mulai Petualangan! 🚀
+            </button>
+        </div>
+
+        <!-- ================= HALAMAN GAMEPLAY (GAME SCREEN) ================= -->
+        <div id="game-screen" class="hidden bg-white rounded-3xl p-5 md:p-6 w-full kids-card flex flex-col justify-between relative min-h-[500px]">
+            
+            <!-- Bagian Atas: Info Bar -->
+            <div class="flex items-center justify-between gap-4 mb-3">
+                <!-- Progres Soal -->
+                <div class="bg-emerald-100 border-2 border-slate-950 px-3 py-1.5 rounded-full text-xs md:text-sm font-bold text-emerald-900">
+                    Soal: <span id="current-question-num">1</span>/<span id="total-questions-num">10</span>
+                </div>
+
+                <!-- Jalur Timer Visual -->
+                <div class="flex-grow px-1">
+                    <div class="w-full bg-slate-100 border-2 border-slate-950 rounded-full h-5 overflow-hidden p-0.5">
+                        <div id="timer-bar" class="bg-emerald-400 h-full rounded-full transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skor -->
+                <div class="bg-rose-100 border-2 border-slate-950 px-3 py-1.5 rounded-full text-xs md:text-sm font-bold text-rose-900 flex items-center gap-1">
+                    ⭐ <span id="current-score">0</span>
+                </div>
+            </div>
+
+            <!-- Detail Timer Angka -->
+            <div class="text-right text-xs font-bold text-slate-500 mb-2">
+                Sisa Waktu Global: <span id="timer-text" class="text-slate-900 text-sm font-black">60</span> detik
+            </div>
+
+            <!-- Bagian Tengah: Pertanyaan & Visual Angka Raksasa -->
+            <div class="flex-grow flex flex-col items-center justify-center py-2">
+                <!-- Wadah Penunjuk Angka Bagian Tubuh (TULISAN ANGKA SANGAT BESAR) -->
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="px-3 py-1 bg-amber-400 border-2 border-slate-900 rounded-full text-xs font-black text-slate-900 tracking-wider">
+                        BAGIAN TUBUH
+                    </span>
+                    <span id="giant-number-tag" class="font-kids-title text-4xl md:text-5xl text-rose-500 font-bold number-glow animate-bounce">
+                        1
+                    </span>
+                </div>
+
+                <!-- Teks Instruksi Soal -->
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-slate-700 text-center mb-4 leading-snug">
+                    Anggota tubuh ini berguna untuk mencium aroma harum bunga. Apakah ini?
+                </h3>
+
+                <!-- Wadah Ilustrasi SVG Anggota Tubuh Utama -->
+                <div id="body-illustration-container" class="w-full max-w-[180px] h-[150px] flex items-center justify-center mb-6 p-2 rounded-3xl bg-emerald-50/50 border-4 border-dashed border-emerald-200 relative overflow-hidden">
+                    <!-- SVG Diisi dinamis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Bagian Bawah: Dua Pilihan Jawaban yang Besar dan Jelas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                <button id="btn-option-0" class="kids-btn option-btn bg-white hover:bg-slate-50 text-slate-900 font-kids-title text-lg md:text-xl py-4 px-3 rounded-2xl transition-all flex flex-col items-center justify-center min-h-[75px]">
+                    <span class="option-label text-center leading-tight">Pilihan 1</span>
+                </button>
+                <button id="btn-option-1" class="kids-btn option-btn bg-white hover:bg-slate-50 text-slate-900 font-kids-title text-lg md:text-xl py-4 px-3 rounded-2xl transition-all flex flex-col items-center justify-center min-h-[75px]">
+                    <span class="option-label text-center leading-tight">Pilihan 2</span>
+                </button>
+            </div>
+
+            <!-- Notifikasi Overlay Sementara (Benar / Salah) -->
+            <div id="feedback-overlay" class="absolute inset-0 rounded-3xl bg-white/95 flex flex-col items-center justify-center hidden z-20 transition-all duration-300">
+                <div id="feedback-icon" class="text-6xl mb-2 animate-bounce">🎉</div>
+                <h4 id="feedback-title" class="font-kids-title text-2xl md:text-3xl text-emerald-600">Benar Sekali!</h4>
+                <p id="feedback-subtitle" class="text-slate-600 mt-2 font-bold px-6 text-center"></p>
+            </div>
+
+        </div>
+
+        <!-- ================= HALAMAN HASIL AKHIR (RESULT SCREEN) ================= -->
+        <div id="result-screen" class="hidden bg-white rounded-3xl p-6 md:p-8 w-full kids-card text-center relative overflow-hidden">
+            <h2 id="result-title" class="font-kids-title text-3xl md:text-4xl text-emerald-900 mb-2">Hebat, Selesai!</h2>
+            <p id="result-subtitle" class="text-slate-500 font-bold mb-4">Kamu telah menuntaskan misi pengenalan tubuh!</p>
+
+            <!-- Wadah Bintang Prestasi -->
+            <div id="stars-container" class="flex justify-center gap-3 text-5xl md:text-6xl my-4">
+                <!-- Bintang diisi dinamis -->
+            </div>
+
+            <!-- Ringkasan Hasil Belajar -->
+            <div class="bg-emerald-50 border-4 border-slate-950 p-4 rounded-3xl max-w-sm mx-auto my-6">
+                <p class="text-slate-600 font-bold text-xs md:text-sm">SKOR AKHIR KAMU:</p>
+                <p id="final-score" class="font-kids-title text-5xl md:text-6xl text-emerald-600 my-1">100</p>
+                <p id="accuracy-text" class="text-slate-700 font-bold text-xs md:text-sm">Jawaban Benar: 10 dari 10 soal</p>
+                <p id="time-left-feedback" class="text-emerald-600 font-bold text-xs mt-1">Sisa Waktu: 0 detik</p>
+            </div>
+
+            <!-- Kalimat Motivasi Pedagogis -->
+            <p id="motivational-message" class="text-slate-700 font-bold text-sm md:text-base px-4 mb-6 leading-relaxed">
+                Keren sekali! Kamu sangat pintar mengenali setiap bagian tubuh karunia Tuhan!
+            </p>
+
+            <!-- Tombol Navigasi Ulang -->
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button id="btn-restart" class="kids-btn bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-kids-title text-lg px-8 py-3 rounded-2xl transition-all">
+                    Main Lagi 🔄
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER: Kutipan Edukasi -->
+    <footer class="w-full max-w-lg mx-auto text-center mt-2 z-10">
+        <div class="bg-[#bf8a50] border-4 border-amber-950 text-amber-50 rounded-2xl p-3 shadow-md mb-2">
+            <p class="text-xs md:text-sm font-bold leading-relaxed">
+                "Tubuhku sehat, jiwaku kuat. Aku menyayangi seluruh anggota tubuhku!" 🚶‍♂️✨
+            </p>
+        </div>
+        <p class="text-xs text-slate-700">&copy; 2026 Game Kuis Pendidikan Anggota Tubuh. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- Kanvas Efek Konfeti Kemenangan -->
+    <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none w-full h-full z-50"></canvas>
+
+    <script>
+        // ================= SISTEM AUDIO (Web Audio API) =================
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioCtx();
+            }
+        }
+
+        function playSound(type) {
+            initAudio();
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'correct') {
+                // Melodi naik yang ceria (C5 - E5 - G5 - C6)
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.08);
+                osc.frequency.setValueAtTime(783.99, now + 0.16);
+                osc.frequency.setValueAtTime(1046.50, now + 0.24);
+                
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'wrong') {
+                // Bunyi buzzer halus ramah anak
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(130, now + 0.25);
+                
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'tick') {
+                // Detik jam tipis
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1000, now);
+                
+                gain.gain.setValueAtTime(0.03, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                
+                osc.start(now);
+                osc.stop(now + 0.06);
+            } else if (type === 'fanfare') {
+                // Akor meriah tanda kemenangan
+                const chords = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                chords.forEach((freq, i) => {
+                    const noteOsc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    noteOsc.connect(noteGain);
+                    noteGain.connect(audioCtx.destination);
+                    
+                    noteOsc.type = 'triangle';
+                    noteOsc.frequency.setValueAtTime(freq, now + i * 0.07);
+                    
+                    noteGain.gain.setValueAtTime(0.12, now + i * 0.07);
+                    noteGain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.5);
+                    
+                    noteOsc.start(now + i * 0.07);
+                    noteOsc.stop(now + i * 0.07 + 0.55);
+                });
+            }
+        }
+
+        // ================= KONTEN ILUSTRASI ANGGOTA TUBUH (SVG) =================
+        const BODY_SVGS = {
+            mata: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Outer Eye Contour -->
+                <path d="M15 50 C30 25, 70 25, 85 50 C70 75, 30 75, 15 50 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                <!-- Iris -->
+                <circle cx="50" cy="50" r="18" fill="#3b82f6" stroke="#0f172a" stroke-width="2"/>
+                <!-- Pupil -->
+                <circle cx="50" cy="50" r="10" fill="#0f172a"/>
+                <!-- Reflection -->
+                <circle cx="45" cy="45" r="4" fill="#ffffff"/>
+                <!-- Eyelashes -->
+                <path d="M50 25 L50 15 M33 29 L28 20 M67 29 L72 20" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+            telinga: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Telinga Luar -->
+                <path d="M35 15 C65 5, 85 30, 75 65 C67 85, 35 90, 35 75 C35 65, 55 60, 50 45 C45 30, 35 35, 35 15 Z" fill="#fecdd3" stroke="#0f172a" stroke-width="3"/>
+                <!-- Detail Lipatan Telinga Dalam -->
+                <path d="M48 28 C58 25, 65 35, 60 50 C55 60, 48 60, 45 52" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+            hidung: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Hidung Tampak Samping/Depan Imut -->
+                <path d="M45 20 C45 20, 40 55, 35 65 C30 75, 50 82, 60 75 C70 68, 62 55, 55 55" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                <!-- Rona merah pipi di sebelah hidung -->
+                <circle cx="68" cy="68" r="8" fill="#f43f5e" opacity="0.4"/>
+            </svg>`,
+            mulut: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Mulut Tersenyum Ceria -->
+                <path d="M20 45 Q50 85 80 45 Z" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+                <!-- Lidah di dalam -->
+                <path d="M35 60 Q50 45 65 60 Q50 80 35 60 Z" fill="#f472b6" stroke="#0f172a" stroke-width="2"/>
+                <!-- Gigi Atas -->
+                <path d="M30 46 L70 46 L65 52 L35 52 Z" fill="#ffffff"/>
+            </svg>`,
+            tangan: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Telapak Tangan Melambai -->
+                <path d="M50 85 L50 60 C50 60, 42 55, 38 58 L30 45 C28 40, 34 38, 36 42 L42 52 L42 25 C42 20, 48 20, 48 25 L48 50 L52 50 L52 20 C52 15, 58 15, 58 20 L58 50 L62 50 L62 25 C62 20, 68 20, 68 25 L68 50 L72 50 L72 32 C72 27, 78 27, 78 32 L78 65 C78 78, 65 85, 50 85 Z" fill="#fecdd3" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Garis Melambai -->
+                <path d="M15 30 Q22 25 25 35 M85 30 Q78 25 75 35" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+            </svg>`,
+            kaki: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Telapak Kaki Lucu -->
+                <path d="M30 50 C30 35, 45 25, 60 25 C75 25, 75 45, 70 65 C65 85, 45 90, 35 85 C25 80, 30 65, 30 50 Z" fill="#fecdd3" stroke="#0f172a" stroke-width="3"/>
+                <!-- Jari-jari kaki -->
+                <circle cx="68" cy="18" r="6" fill="#fecdd3" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="54" cy="16" r="5" fill="#fecdd3" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="43" cy="18" r="4.5" fill="#fecdd3" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="34" cy="22" r="4" fill="#fecdd3" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="27" cy="28" r="3.5" fill="#fecdd3" stroke="#0f172a" stroke-width="2"/>
+            </svg>`,
+            kepala: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Rambut & Kepala -->
+                <circle cx="50" cy="55" r="30" fill="#fecdd3" stroke="#0f172a" stroke-width="3"/>
+                <!-- Rambut Cokelat -->
+                <path d="M20 50 C20 20, 80 20, 80 50 C75 35, 65 30, 50 35 C35 30, 25 35, 20 50 Z" fill="#78350f" stroke="#0f172a" stroke-width="3"/>
+                <!-- Mata Imut -->
+                <circle cx="40" cy="58" r="4" fill="#0f172a"/>
+                <circle cx="60" cy="58" r="4" fill="#0f172a"/>
+                <!-- Senyum -->
+                <path d="M45 70 Q50 76 55 70" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`,
+            gigi: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Gigi Bersih Berkilau (Mascot Tooth) -->
+                <path d="M25 25 C35 20, 45 28, 50 30 C55 28, 65 20, 75 25 C85 30, 80 65, 70 85 C65 95, 55 85, 50 80 C45 85, 35 95, 30 85 C20 65, 15 30, 25 25 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="3"/>
+                <!-- Senyuman pada gigi -->
+                <path d="M40 50 Q50 58 60 50" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Mata mengedip imut -->
+                <path d="M33 42 L39 42" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="63" cy="42" r="2.5" fill="#0f172a"/>
+                <!-- Efek kilau bintang -->
+                <path d="M72 32 L75 38 L81 41 L75 44 L72 50 L69 44 L63 41 L69 38 Z" fill="#facc15"/>
+            </svg>`,
+            lidah: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Mulut Terbuka Sticking Tongue Out -->
+                <path d="M25 40 Q50 25 75 40 C75 65, 25 65, 25 40 Z" fill="#4c0519" stroke="#0f172a" stroke-width="3"/>
+                <!-- Lidah Menjulur Keluar -->
+                <path d="M38 50 C38 50, 35 85, 50 85 C65 85, 62 50, 62 50 Z" fill="#fb7185" stroke="#0f172a" stroke-width="3"/>
+                <!-- Garis Tengah Lidah -->
+                <path d="M50 50 L50 78" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`,
+            jari: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                <!-- Jari Menunjuk -->
+                <path d="M15 70 L35 70 L35 48 C35 44, 41 44, 41 48 L41 60 L45 60 L45 20 C45 15, 53 15, 53 20 L53 60 L57 60 L57 40 C57 36, 63 36, 63 40 L63 60 L67 60 L67 43 C67 39, 73 39, 73 43 L73 70 C73 80, 60 88, 45 88 L15 88 Z" fill="#fecdd3" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Cincin Fokus pada Jari yang menunjuk (nomor 10) -->
+                <circle cx="49" cy="18" r="8" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 2" class="animate-spin"/>
+            </svg>`
+        };
+
+        // ================= BANK SOAL (10 TANTANGAN ANGGOTA TUBUH) =================
+        const QUESTIONS = [
+            {
+                number: "1",
+                key: "mata",
+                question: "Kita menggunakannya untuk membaca buku dan melihat pelangi. Apakah bagian tubuh ini?",
+                options: ["MATA", "TELINGA"],
+                correctIndex: 0
+            },
+            {
+                number: "2",
+                key: "telinga",
+                question: "Alat tubuh untuk mendengarkan lagu merdu dan nasehat guru. Apakah ini?",
+                options: ["HIDUNG", "TELINGA"],
+                correctIndex: 1
+            },
+            {
+                number: "3",
+                key: "hidung",
+                question: "Berguna untuk menghirup wangi bunga mawar dan minyak wangi. Apakah ini?",
+                options: ["HIDUNG", "MULUT"],
+                correctIndex: 0
+            },
+            {
+                number: "4",
+                key: "mulut",
+                question: "Bagian tubuh luar biasa untuk berbicara sopan dan makan roti lezat. Apakah ini?",
+                options: ["MULUT", "TANGAN"],
+                correctIndex: 0
+            },
+            {
+                number: "5",
+                key: "tangan",
+                question: "Membantumu menulis, menggambar, dan melambai menyapa teman. Apakah ini?",
+                options: ["KAKI", "TANGAN"],
+                correctIndex: 1
+            },
+            {
+                number: "6",
+                key: "kaki",
+                question: "Kita pakai untuk melompat tinggi, berlari pagi, dan menendang bola. Apakah ini?",
+                options: ["KAKI", "TANGAN"],
+                correctIndex: 0
+            },
+            {
+                number: "7",
+                key: "gigi",
+                question: "Putih bersih berbaris rapi di dalam mulut untuk mengunyah makanan. Apakah ini?",
+                options: ["GIGI", "LIDAH"],
+                correctIndex: 0
+            },
+            {
+                number: "8",
+                key: "lidah",
+                question: "Bertugas merasakan manisnya es krim cokelat dan asinnya garam dapur. Apakah ini?",
+                options: ["TELINGA", "LIDAH"],
+                correctIndex: 1
+            },
+            {
+                number: "9",
+                key: "kepala",
+                question: "Bagian tubuh paling atas, tempat rambut tumbuh dengan lebat. Apakah ini?",
+                options: ["KEPALA", "KAKI"],
+                correctIndex: 0
+            },
+            {
+                number: "10",
+                key: "jari",
+                question: "Ada sepuluh di tangan kanan dan kiri kita, bisa digerakkan satu-satu. Apakah ini?",
+                options: ["JARI", "TELINGA"],
+                correctIndex: 0
+            }
+        ];
+
+        // ================= KONTROL PERMAINAN (GAME STATE) =================
+        let score = 0;
+        let currentQuestionIndex = 0;
+        let timer = 60; // Batas waktu total 60 detik untuk seluruh permainan
+        let timerInterval = null;
+        let isAnswered = false;
+        let isGameOver = false;
+
+        // Elemen DOM
+        const startScreen = document.getElementById('start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const resultScreen = document.getElementById('result-screen');
+        
+        const btnStart = document.getElementById('btn-start');
+        const btnRestart = document.getElementById('btn-restart');
+        
+        const currentQuestionNum = document.getElementById('current-question-num');
+        const totalQuestionsNum = document.getElementById('total-questions-num');
+        const timerBar = document.getElementById('timer-bar');
+        const timerText = document.getElementById('timer-text');
+        const currentScore = document.getElementById('current-score');
+        
+        const giantNumberTag = document.getElementById('giant-number-tag');
+        const questionText = document.getElementById('question-text');
+        const bodyIllustrationContainer = document.getElementById('body-illustration-container');
+        const btnOption0 = document.getElementById('btn-option-0');
+        const btnOption1 = document.getElementById('btn-option-1');
+        
+        const feedbackOverlay = document.getElementById('feedback-overlay');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackSubtitle = document.getElementById('feedback-subtitle');
+
+        const resultTitle = document.getElementById('result-title');
+        const resultSubtitle = document.getElementById('result-subtitle');
+        const finalScore = document.getElementById('final-score');
+        const accuracyText = document.getElementById('accuracy-text');
+        const timeLeftFeedback = document.getElementById('time-left-feedback');
+        const motivationalMessage = document.getElementById('motivational-message');
+        const starsContainer = document.getElementById('stars-container');
+
+        // Menghubungkan klik tombol dengan fungsi pemrosesan
+        btnStart.addEventListener('click', startGame);
+        btnRestart.addEventListener('click', startGame);
+
+        // ================= FUNGSIONAL GAMEPLAY UTAMA =================
+        function startGame() {
+            initAudio();
+            // Reset parameter & status game
+            score = 0;
+            currentQuestionIndex = 0;
+            timer = 60;
+            isGameOver = false;
+            
+            totalQuestionsNum.innerText = QUESTIONS.length;
+            currentScore.innerText = score;
+            timerText.innerText = timer;
+            
+            // Animasi Transisi Layar
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            
+            loadQuestion();
+            startGlobalTimer();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            
+            // Update kemajuan nomor pertanyaan
+            currentQuestionNum.innerText = currentQuestionIndex + 1;
+            
+            const q = QUESTIONS[currentQuestionIndex];
+            
+            // Pasang teks petunjuk & nomor raksasa
+            giantNumberTag.innerText = q.number;
+            questionText.innerText = q.question;
+
+            // Masukkan gambar SVG yang sesuai
+            bodyIllustrationContainer.innerHTML = BODY_SVGS[q.key];
+
+            // Pasang teks jawaban pada tombol pilihan ganda
+            btnOption0.querySelector('.option-label').innerText = q.options[0];
+            btnOption1.querySelector('.option-label').innerText = q.options[1];
+
+            // Atur ulang warna tombol menjadi netral
+            resetButtonStyles();
+
+            // Tutup overlay feedback
+            feedbackOverlay.classList.add('hidden');
+        }
+
+        function resetButtonStyles() {
+            btnOption0.className = "kids-btn option-btn bg-white hover:bg-slate-50 text-slate-900 font-kids-title text-lg md:text-xl py-4 px-3 rounded-2xl transition-all flex flex-col items-center justify-center min-h-[75px]";
+            btnOption0.disabled = false;
+            
+            btnOption1.className = "kids-btn option-btn bg-white hover:bg-slate-50 text-slate-900 font-kids-title text-lg md:text-xl py-4 px-3 rounded-2xl transition-all flex flex-col items-center justify-center min-h-[75px]";
+            btnOption1.disabled = false;
+        }
+
+        // ================= PEWAKTU GLOBAL (60 DETIK TOTAL) =================
+        function startGlobalTimer() {
+            clearInterval(timerInterval);
+            
+            timerBar.style.width = "100%";
+            timerBar.className = "bg-emerald-400 h-full rounded-full transition-all duration-1000 ease-linear";
+            timerText.className = "text-slate-900 font-black text-sm";
+
+            timerInterval = setInterval(() => {
+                if (isGameOver) return;
+
+                timer--;
+                timerText.innerText = Math.max(0, timer);
+
+                // Hitung sisa persentase bar waktu
+                const percentage = (timer / 60) * 100;
+                timerBar.style.width = Math.max(0, percentage) + "%";
+
+                // Deteksi fase kritis waktu (berubah warna & berbunyi detik)
+                if (timer <= 30 && timer > 12) {
+                    timerBar.className = "bg-amber-400 h-full rounded-full transition-all duration-1000 ease-linear";
+                    timerText.className = "text-amber-500 font-black text-sm";
+                } else if (timer <= 12) {
+                    timerBar.className = "bg-rose-500 h-full rounded-full transition-all duration-1000 ease-linear";
+                    timerText.className = "text-rose-600 font-black text-sm animate-pulse";
+                    playSound('tick'); // Ketukan jam lembut
+                }
+
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        // ================= EVALUASI DAN CEK JAWABAN =================
+        btnOption0.addEventListener('click', () => checkAnswer(0));
+        btnOption1.addEventListener('click', () => checkAnswer(1));
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered || isGameOver) return;
+            isAnswered = true;
+
+            const q = QUESTIONS[currentQuestionIndex];
+            const isCorrect = (selectedIndex === q.correctIndex);
+
+            // Kunci tombol agar tidak diklik dua kali
+            btnOption0.disabled = true;
+            btnOption1.disabled = true;
+
+            const selectedBtn = selectedIndex === 0 ? btnOption0 : btnOption1;
+            const otherBtn = selectedIndex === 0 ? btnOption1 : btnOption0;
+
+            if (isCorrect) {
+                // Jawaban Benar mendapat 10 poin
+                score += 10;
+                currentScore.innerText = score;
+                selectedBtn.classList.replace('bg-white', 'bg-emerald-400');
+                selectedBtn.classList.add('text-white');
+                playSound('correct');
+                showFeedback(true);
+            } else {
+                // Jawaban Salah
+                selectedBtn.classList.replace('bg-white', 'bg-rose-500');
+                selectedBtn.classList.add('text-white');
+                
+                // Beri penanda pada jawaban alternatif yang benar
+                otherBtn.classList.replace('bg-white', 'bg-emerald-400');
+                otherBtn.classList.add('text-white');
+                playSound('wrong');
+                showFeedback(false, q.options[q.correctIndex]);
+            }
+
+            // Alihkan ke pertanyaan selanjutnya setelah 1.5 detik agar anak belajar dari respon visual
+            setTimeout(() => {
+                if (!isGameOver) {
+                    nextQuestion();
+                }
+            }, 1500);
+        }
+
+        function handleTimeOut() {
+            isGameOver = true;
+            isAnswered = true;
+            btnOption0.disabled = true;
+            btnOption1.disabled = true;
+            playSound('wrong');
+            
+            feedbackOverlay.classList.remove('hidden');
+            feedbackIcon.innerText = "⏰";
+            feedbackTitle.innerText = "Waktu Habis!";
+            feedbackTitle.className = "font-kids-title text-2xl md:text-3xl text-rose-500";
+            feedbackSubtitle.innerText = "Wah, kamu harus berlatih menjawab lebih cepat lagi!";
+
+            setTimeout(() => {
+                endGame(true); // Masuk ke hasil akhir karena timeout
+            }, 2000);
+        }
+
+        function showFeedback(isCorrect, correctAnswerName = "") {
+            feedbackOverlay.classList.remove('hidden');
+            
+            if (isCorrect) {
+                feedbackIcon.innerText = "🎉";
+                feedbackTitle.innerText = "Benar Sekali!";
+                feedbackTitle.className = "font-kids-title text-2xl md:text-3xl text-emerald-600";
+                feedbackSubtitle.innerText = "Hebat! Kamu mengenali organ tubuh ini dengan sangat tepat.";
+            } else {
+                feedbackIcon.innerText = "💡";
+                feedbackTitle.innerText = "Hampir Tepat!";
+                feedbackTitle.className = "font-kids-title text-2xl md:text-3xl text-rose-500";
+                feedbackSubtitle.innerHTML = `Jangan berkecil hati, ini dibaca: <span class="text-emerald-600 font-bold">${correctAnswerName}</span>`;
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < QUESTIONS.length) {
+                loadQuestion();
+            } else {
+                clearInterval(timerInterval);
+                endGame(false); // Selesai semua soal tepat waktu
+            }
+        }
+
+        // ================= BERHENTI BERMAIN DAN SKOR AKHIR =================
+        function endGame(isTimeout = false) {
+            isGameOver = true;
+            clearInterval(timerInterval);
+
+            gameScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            
+            finalScore.innerText = score;
+            
+            const correctCount = score / 10;
+            accuracyText.innerText = `Jawaban Benar: ${correctCount} dari 10 soal`;
+            timeLeftFeedback.innerText = isTimeout ? "Sisa Waktu: Habis! ⏰" : `Sisa Waktu: ${timer} detik ⏱️`;
+
+            if (isTimeout) {
+                resultTitle.innerText = "Waktu Habis! ⏰";
+                resultSubtitle.innerText = "Ayo dicoba kembali agar jarimu lebih cepat!";
+            } else {
+                resultTitle.innerText = "Misi Sukses! 🎉";
+                resultSubtitle.innerText = "Kamu hebat dapat menuntaskan semua tantangan!";
+            }
+
+            // Penentuan jumlah bintang & pesan motivasi pedagogis
+            let starHTML = "";
+            let msg = "";
+            
+            if (score === 100) {
+                starHTML = "⭐⭐⭐";
+                msg = "Sempurna! Kamu adalah Detektif Tubuh Hebat! Kecepatan dan ketepatanmu sangat luar biasa! 🏆";
+                playSound('fanfare');
+                startConfetti();
+            } else if (score >= 70) {
+                starHTML = "⭐⭐";
+                msg = "Keren Sekali! Kamu sudah memahami hampir semua nama organ tubuh kita. Terus tingkatkan kemampuanmu! 🌟";
+                playSound('fanfare');
+            } else {
+                starHTML = "⭐";
+                msg = "Bagus sekali usahamu! Yuk mari bermain lagi untuk mengingat bagian tubuh yang terlewat! 💪";
+            }
+
+            starsContainer.innerHTML = starHTML;
+            motivationalMessage.innerText = msg;
+        }
+
+        // ================= SISTEM PARTIKEL KONFETI MANDIRI =================
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        let confettiParticles = [];
+        let rAF_ID = null;
+
+        function adjustCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function startConfetti() {
+            adjustCanvasSize();
+            window.addEventListener('resize', adjustCanvasSize);
+            
+            confettiParticles = [];
+            const palette = ['#fbbf24', '#f87171', '#34d399', '#60a5fa', '#f472b6', '#a78bfa'];
+            
+            for (let i = 0; i < 150; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    radius: Math.random() * 6 + 4,
+                    density: Math.random() * canvas.height,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+            
+            if (rAF_ID) cancelAnimationFrame(rAF_ID);
+            animateConfetti();
+            
+            // Hentikan proses animasi setelah 5 detik agar ramah memori perangkat
+            setTimeout(() => {
+                cancelAnimationFrame(rAF_ID);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                window.removeEventListener('resize', adjustCanvasSize);
+            }, 5000);
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < confettiParticles.length; i++) {
+                const p = confettiParticles[i];
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.density) + 3 + p.radius / 2) / 2;
+                p.x += Math.sin(p.tiltAngle);
+                p.tilt = Math.sin(p.tiltAngle - i / 3) * 15;
+                
+                ctx.beginPath();
+                ctx.lineWidth = p.radius;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.radius / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.radius / 2);
+                ctx.stroke();
+                
+                if (p.y > canvas.height) {
+                    confettiParticles[i] = {
+                        ...p,
+                        x: Math.random() * canvas.width,
+                        y: -20,
+                        tilt: Math.random() * 10 - 5
+                    };
+                }
+            }
+            rAF_ID = requestAnimationFrame(animateConfetti);
+        }
+
+    </script>
+</body>
+</html>
